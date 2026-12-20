@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Platform administration | Table &amp; Route</title>
+  <link rel="icon" href="/assets/mark.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <link rel="stylesheet" href="/assets/platform.css">
+  <script defer src="/assets/upload.js"></script>
+  <script defer src="/assets/platform.js"></script>
+</head>
+<body data-role="platform">
+  <a href="#main" class="skip-link">Skip to directory</a>
+  <div class="rate-bar">Table &amp; Route <span>·</span> Platform administration</div>
+  <header class="site-header">
+    <a class="brand" href="/" translate="no" aria-label="Table and Route home">
+      {% include "brand.html" %}
+    </a>
+    <details id="account-menu">
+      <summary><span class="avatar">{{ user.username[0]|upper }}</span><span>{{ user.username }}</span>⌄</summary>
+      <div class="account-options">
+        <strong>Platform admin</strong>
+        <button id="change-password">Change password</button>
+        <button id="sign-out">Sign out</button>
+      </div>
+    </details>
+  </header>
+  <main id="main">
+    <section class="intro">
+      <div><h1>Restaurant network</h1><p>Manage listings and owner access across Table &amp; Route.</p></div>
+      <button class="button primary" id="create" disabled>+ Add restaurant</button>
+    </section>
+    <dl id="overview" aria-label="Network overview"></dl>
+    <div class="controls">
+      <nav aria-label="Directory views">
+        <button data-tab="restaurants" aria-pressed="true">Restaurants</button>
+        <button data-tab="owners" aria-pressed="false">Owners</button>
+        <button data-tab="orders" aria-pressed="false">Orders</button>
+      </nav>
+      <div class="filters-bar">
+        <input id="query" type="search" placeholder="Find a restaurant or owner" aria-label="Search directory">
+        <select id="status" aria-label="Filter by status"></select>
+        <button id="refresh" title="Refresh directory" aria-label="Refresh directory">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10a8 8 0 1 0-.8 6M20 4v6h-6"/></svg>
+        </button>
+      </div>
+    </div>
+    <p role="status" id="notice" hidden></p>
+    <div id="directory" aria-live="polite"><p class="empty-state">Loading restaurants…</p></div>
+  </main>
+  <dialog aria-labelledby="dialog-title">
+    <button type="button" class="close-dialog" aria-label="Close">×</button>
+    <div id="editor" class="account-body"></div>
+    <p id="problem" role="alert" hidden></p>
+  </dialog>
+</body>
+</html>
