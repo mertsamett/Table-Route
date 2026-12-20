@@ -23,14 +23,15 @@ def create_app():
         token = request.cookies.get(cookie, "")
         return {"X-Session": token if re.fullmatch(r"[a-zA-Z0-9_-]{43}", token) else ""}
 
-    def account():
+    def account(optional=False):
         if not auth_headers()["X-Session"]:
             return None
         try:
             result, _ = call("order", "GET", "/auth/me", extra_headers=auth_headers())
             return result["user"]
         except Problem as error:
-            if error.status == 401:
+            # Public catalogue pages must stay available while Order is down.
+            if error.status == 401 or (optional and error.status == 503):
                 return None
             raise
 
@@ -141,14 +142,14 @@ def create_app():
 
     @app.get("/api/restaurants")
     def restaurants():
-        user = account()
+        user = account(optional=True)
         if user and user["role"] == "admin":
             g.restaurant = user["restaurant_id"]
         return forward("restaurant", "GET", "/restaurants")
 
     @app.get("/api/restaurants/<restaurant_id>/menu")
     def menu(restaurant_id):
-        user = account()
+        user = account(optional=True)
         if user and user["role"] == "admin" and restaurant_id != user["restaurant_id"]:
             raise Problem(404, "not_found", "Menu not found.")
         return forward("restaurant", "GET", f"/restaurants/{identifier(restaurant_id)}/menu")
