@@ -1,0 +1,103 @@
+# Four PAID, persistent services. Review the provider's quoted cost before applying.
+# The application is a public classroom sandbox; use fictional details only.
+envVarGroups:
+  - name: table-route-group10-shared
+    envVars:
+      - key: SERVICE_TOKEN
+        generateValue: true
+      - key: HOST
+        value: 0.0.0.0
+      - key: PORT
+        value: "10000"
+      - key: DATA_DIR
+        value: /var/data
+      - key: PYTHON_VERSION
+        value: 3.11.11
+services:
+  - type: pserv
+    name: table-route-group10-restaurant
+    runtime: python
+    region: frankfurt
+    plan: 0.5c-512mb
+    buildCommand: pip install -r requirements.txt
+    startCommand: python service.py restaurant
+    envVars:
+      - fromGroup: table-route-group10-shared
+    disk:
+      name: restaurant-data
+      mountPath: /var/data
+      sizeGB: 1
+    buildFilter:
+      paths: [services/restaurant/**, common/**, service.py, requirements.txt]
+  - type: pserv
+    name: table-route-group10-delivery
+    runtime: python
+    region: frankfurt
+    plan: 0.5c-512mb
+    buildCommand: pip install -r requirements.txt
+    startCommand: python service.py delivery
+    envVars:
+      - fromGroup: table-route-group10-shared
+      - key: RESTAURANT_URL
+        fromService:
+          name: table-route-group10-restaurant
+          type: pserv
+          property: hostport
+    disk:
+      name: delivery-data
+      mountPath: /var/data
+      sizeGB: 1
+    buildFilter:
+      paths: [services/delivery/**, common/**, service.py, requirements.txt]
+  - type: pserv
+    name: table-route-group10-order
+    runtime: python
+    region: frankfurt
+    plan: 0.5c-512mb
+    buildCommand: pip install -r requirements.txt
+    startCommand: python service.py order
+    envVars:
+      - fromGroup: table-route-group10-shared
+      - key: RESTAURANT_URL
+        fromService:
+          name: table-route-group10-restaurant
+          type: pserv
+          property: hostport
+      - key: DELIVERY_URL
+        fromService:
+          name: table-route-group10-delivery
+          type: pserv
+          property: hostport
+    disk:
+      name: order-data
+      mountPath: /var/data
+      sizeGB: 1
+    buildFilter:
+      paths: [services/order/**, common/**, service.py, requirements.txt]
+  - type: web
+    name: table-route-group10-web
+    runtime: python
+    region: frankfurt
+    plan: 0.5c-512mb
+    buildCommand: pip install -r requirements.txt
+    startCommand: python service.py gateway
+    healthCheckPath: /health
+    envVars:
+      - fromGroup: table-route-group10-shared
+      - key: RESTAURANT_URL
+        fromService:
+          name: table-route-group10-restaurant
+          type: pserv
+          property: hostport
+      - key: ORDER_URL
+        fromService:
+          name: table-route-group10-order
+          type: pserv
+          property: hostport
+      - key: DELIVERY_URL
+        fromService:
+          name: table-route-group10-delivery
+          type: pserv
+          property: hostport
+    buildFilter:
+      paths: [services/gateway/**, common/**, service.py, requirements.txt]
