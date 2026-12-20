@@ -1,0 +1,13 @@
+.git
+.github
+.venv
+.browsers
+.env
+runtime
+artifacts
+dist
+**/__pycache__
+*.pyc
+tests
+tools
+docs

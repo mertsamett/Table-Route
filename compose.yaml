@@ -1,0 +1,60 @@
+name: table-route
+x-common: &common
+  restart: unless-stopped
+  environment: &environment
+    SERVICE_TOKEN: ${SERVICE_TOKEN:?Run python tools/configure.py first}
+    HOST: 0.0.0.0
+    PORT: "8080"
+    DATA_DIR: /data
+    RESTAURANT_URL: http://restaurant:8080
+    ORDER_URL: http://order:8080
+    DELIVERY_URL: http://delivery:8080
+  networks:
+    - service-network
+services:
+  restaurant:
+    <<: *common
+    build:
+      context: .
+      args:
+        SERVICE_NAME: restaurant
+    volumes:
+      - restaurant-data:/data
+  order:
+    <<: *common
+    build:
+      context: .
+      args:
+        SERVICE_NAME: order
+    volumes:
+      - order-data:/data
+  delivery:
+    <<: *common
+    build:
+      context: .
+      args:
+        SERVICE_NAME: delivery
+    volumes:
+      - delivery-data:/data
+  gateway:
+    <<: *common
+    build:
+      context: .
+      args:
+        SERVICE_NAME: gateway
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      restaurant:
+        condition: service_healthy
+      order:
+        condition: service_healthy
+      delivery:
+        condition: service_healthy
+volumes:
+  restaurant-data:
+  order-data:
+  delivery-data:
+networks:
+  service-network:
+    driver: bridge
