@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#faf9f5" />
+    <meta
+      name="description"
+      content="Discover local restaurants, search by cuisine and track your delivery from kitchen to doorstep."
+    />
+    <title>Table & Route | Good food, on its way.</title>
+    <link rel="icon" href="/assets/mark.svg?v=2" type="image/svg+xml" />
+    <link rel="preload" href="/assets/fonts/dm-sans-regular.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="/assets/styles.css" />
+    <meta property="og:title" content="Table &amp; Route | Good food, on its way." />
+    <meta property="og:description" content="Discover local restaurants, explore menus and track your order." />
+    <meta property="og:type" content="website" />
+    <script defer src="/assets/app.js"></script>
+    <link rel="stylesheet" href="/assets/store.css">
+    <script defer src="/assets/store.js"></script>
+    <script defer src="/assets/market.js"></script>
+    {% if admin %}<script defer src="/assets/upload.js"></script>
+    <script defer src="/assets/management.js"></script>{% endif %}
+    <link rel="stylesheet" href="/assets/journey.css">
+    <script defer src="/assets/journey.js"></script>
+    <script defer src="/assets/account.js"></script>
+  </head>
+  <body data-role="{{ user.role if user else 'guest' }}" data-account="{{ user.id if user else '' }}">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="rate-bar">{{ 'Restaurant workspace' if admin else 'Local restaurants' }} <span>·</span> <strong id="rate-label">{{ 'Table & Route' if admin else '₺25 flat delivery' }}</strong></div>
+    <header class="site-header">
+      <a class="brand" href="#discover" aria-label="Table and Route home" translate="no">
+        {% include "brand.html" %}
+      </a>
+      <nav class="navigation" aria-label="Main navigation">
+        <button
+          class="nav-link active" {% if admin %}hidden{% endif %}
+          data-view="discover"
+          aria-current="page"
+        >
+          Discover</button
+        ><button class="nav-link" data-view="tracking">
+          {{ "Orders" if admin else "My orders" }} <span id="order-count" class="count" hidden>0</span></button
+        >{% if admin %}<button class="nav-link" data-view="kitchen">Kitchen</button
+        ><button class="nav-link" data-view="delivery">Delivery</button
+        ><button class="nav-link" data-view="system">
+          System
+          <span class="nav-status" id="nav-status" aria-hidden="true"></span>
+        </button>
+        {% endif %}
+      </nav>
+      <div class="header-tools">
+      {% if user %}
+      <button id="notifications" aria-label="Notifications">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10a7 7 0 1 1 14 0c0 5 2 6 2 7H3c0-1 2-2 2-7M10 20a2.5 2.5 0 0 0 4 0"/></svg>
+        <span id="unread" hidden></span>
+      </button>
+      <details id="account-menu">
+        <summary aria-label="Account for {{ user.username }}">
+          <span class="avatar">{{ user.username[0]|upper }}</span>
+          <span class="account-name">{{ user.username }}</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="account-options">
+          <strong>{{ user.username }}</strong>
+          <small>{{ 'Restaurant owner' if admin else 'Customer' }}</small>
+          {% if not admin %}<button type="button" id="my-favorites">Favourites</button>
+          <button type="button" id="my-addresses">Saved addresses</button>{% endif %}
+          {% if admin %}<button type="button" id="manage-link">Manage menu</button>{% endif %}
+          <button type="button" id="change-password">Change password</button>
+          <button type="button" id="sign-out">Sign out</button>
+        </div>
+      </details>
+      {% else %}
+      <button type="button" id="sign-in">Sign in</button>
+      {% endif %}
+      <button {% if admin %}hidden{% endif %} id="header-basket" class="basket-link" aria-label="View basket" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14l1.4 13H3.6L5 7Zm4 2V6a3 3 0 0 1 6 0v3"/></svg>
+        <span>Basket</span><span id="header-count">0</span>
+      </button>
+      </div>
+    </header>
+    <noscript><p class="error-panel">JavaScript is needed to browse menus and place orders. Please enable it and reload.</p></noscript>
+    <main id="main" tabindex="-1">
+      <section id="view-discover" class="view" {% if admin %}hidden{% endif %}>
+        <section class="hero" aria-label="Featured kitchens" aria-roledescription="carousel">
+          <picture>
+            <source media="(max-width: 720px)" srcset="/assets/images/oven-small.webp" />
+            <img id="hero-photo" src="/assets/images/oven.webp" width="1860" height="890" fetchpriority="high" alt="" />
+          </picture>
+          <div class="hero-copy">
+            <h1><span id="hero-line">Good food.</span><br />A little <em><span id="hero-word">closer.</span><svg class="route-line" viewBox="0 0 240 34" aria-hidden="true" preserveAspectRatio="none">
+              <path pathLength="1" d="M3 24C54 7 120 3 170 10S202 31 191 23S211 6 232 8"/>
+              <circle cx="233" cy="8" r="5"/>
+            </svg></em></h1>
+            <p id="hero-description">Explore local restaurants, from a slice of pizza to a freshly brewed coffee.</p>
+            <a class="button hero-cta" href="#kitchens">Explore restaurants
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6" /></svg>
+            </a>
+          </div>
+          <div class="time-seal" hidden aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <defs>
+                <path id="seal-top" d="M19 60a41 41 0 1 1 82 0"/>
+                <path id="seal-bottom" d="M11 60a49 49 0 0 0 98 0"/>
+              </defs>
+              <circle cx="60" cy="60" r="58" class="seal-edge"/>
+              <circle cx="60" cy="60" r="54" class="seal-rule"/>
+              <text><textPath href="#seal-top" startOffset="50%">DELIVERY TIME</textPath></text>
+              <text class="seal-value" x="60" y="70"></text>
+              <text><textPath href="#seal-bottom" startOffset="50%">MINUTES</textPath></text>
+              <path d="m21 78 2 4 4 2-4 2-2 4-2-4-4-2 4-2zm78 0 2 4 4 2-4 2-2 4-2-4-4-2 4-2z"/>
+            </svg>
+          </div>
+          <div class="featured" role="group" aria-label="Featured menus" hidden>
+            <div class="feature-caption">
+              <button id="featured-menu" type="button" aria-live="polite" aria-atomic="true"></button>
+              <div class="feature-progress" aria-hidden="true"></div>
+            </div>
+            <button id="prev-feature" aria-label="Previous featured kitchen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+            <button id="next-feature" aria-label="Next featured kitchen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+          </div>
+        </section>
+        <section id="kitchens" aria-labelledby="craving" tabindex="-1">
+          <div class="section-heading market-heading">
+            <h2 id="craving">What are you craving?</h2>
+            <div class="find-dishes">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+              <input type="search" id="market-query" placeholder="Search dishes or restaurants" aria-label="Search dishes or restaurants">
+            </div>
+          </div>
+          <div class="category-strip">
+            <button id="category-prev" aria-label="Previous categories">‹</button>
+            <div id="categories" role="group" aria-label="Dish categories"></div>
+            <button id="category-next" aria-label="More categories">›</button>
+          </div>
+        </section>
+        <section id="directory" aria-labelledby="explore-title">
+        <div class="section-heading">
+          <h2 id="explore-title">Explore restaurants</h2>
+          <label class="sort">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4"/><circle cx="10" cy="7" r="2.3"/><circle cx="15" cy="17" r="2.3"/></svg>
+            <select id="sort" aria-label="Sort kitchens">
+              <option value="default">Sort by</option>
+              <option value="delivery_minutes">Fastest delivery</option>
+              <option value="name">Name A–Z</option>
+            </select>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </label>
+        </div>
+        <div
+          id="restaurants" role="group"
+          class="restaurant-grid"
+          aria-label="Choose a restaurant"
+        >
+          <div class="loading-panel">Finding your local kitchens…</div>
+        </div>
+        </section>
+        <div id="menu-page" hidden>
+          <button id="back-market" class="text-action" type="button">← All restaurants</button>
+          <div id="restaurant-cover" hidden></div>
+        <div class="menu-layout">
+          <section aria-labelledby="menu-title">
+            <div class="section-heading menu-heading">
+              <div>
+                <h2 id="menu-title" tabindex="-1">Menu</h2>
+                <p id="menu-cuisine" class="muted"></p>
+              </div>
+              <span id="menu-count" class="muted"></span>
+            </div>
+            <div class="menu-filters">
+              <div class="find-dishes">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+                <input id="dish-search" type="search" aria-label="Search this menu" placeholder="Search this menu">
+              </div>
+              <select id="dish-category" aria-label="Filter by category"><option value="">All dishes</option></select>
+              <select id="dish-price" aria-label="Filter or sort by price">
+                <option value="">Price</option><option value="15000">Up to ₺150</option><option value="25000">Up to ₺250</option>
+                <option value="asc">Lowest first</option><option value="desc">Highest first</option>
+              </select>
+              <button id="saved-only" aria-label="Favourites only" title="Favourites only" aria-pressed="false" type="button"></button>
+            </div>
+            <div id="menu-items" aria-live="polite"></div>
+            <nav id="pages" aria-label="Menu pages" hidden></nav>
+            <p class="photo-note">Photos are illustrative. Prices are in Turkish lira.</p>
+          </section>
+          <aside id="basket" class="cart panel" aria-labelledby="cart-title" tabindex="-1">
+            <div class="cart-heading">
+              <h2 id="cart-title">Your basket</h2>
+              <span id="cart-count" class="count">0</span>
+            </div>
+            <div id="cart-items"></div>
+            <button type="button" id="more-kitchens" hidden>Back to restaurants <span aria-hidden="true">→</span></button>
+            <div id="cart-totals"></div>
+            <form id="checkout-form" novalidate>
+              <label for="customer">Your name</label
+              ><input
+                id="customer"
+                name="customer"
+                placeholder="First and last name"
+                minlength="2"
+                maxlength="60"
+                required
+                autocomplete="off"
+                aria-describedby="customer-error"
+              />
+              <p id="customer-error" class="field-error" hidden></p>
+              {% if user %}
+              <div class="checkout-extra">
+                <div class="split-title"><label for="address">Delivery address</label><button type="button" class="text-action" id="address-book">Address book</button></div>
+                <select id="saved-addresses" aria-label="Saved addresses" hidden></select>
+              </div>
+              {% endif %}
+              <textarea
+                id="address"
+                name="address" autocomplete="off"
+                minlength="8"
+                maxlength="200"
+                required
+                rows="2"
+                aria-describedby="address-error"
+                placeholder="Street, building and flat number"
+              ></textarea>
+              <p id="address-error" class="field-error" hidden></p>
+              {% if user %}
+              <details class="checkout-extra notes">
+                <summary>Add an order note</summary>
+                <label for="kitchen-note">For the kitchen</label>
+                <textarea id="kitchen-note" maxlength="200" placeholder="e.g. Pack the sauces separately" rows="2"></textarea>
+                <label for="delivery-note">For the courier</label>
+                <textarea id="delivery-note" maxlength="200" placeholder="e.g. Please ring the doorbell" rows="2"></textarea>
+              </details>
+              {% endif %}
+              <p id="checkout-error" class="field-error" role="alert" hidden></p>
+              <button
+                id="checkout-button"
+                class="button primary checkout"
+                type="submit"
+                disabled
+              >
+                {{ "Place order" if user else "Sign in to order" }}
+              </button>
+              <p class="form-note">
+                {{ "Please use a sample address. No payment is taken and no courier is dispatched." if user else "Your basket stays with you when you sign in." }}
+              </p>
+            </form>
+          </aside>
+        </div>
+        </div>
+      </section>
+      <section id="view-tracking" class="view" hidden>
+        <div class="page-heading">
+          <div><h1>{{ "Order management" if admin else "My orders" }}</h1>
+            <p>{{ "Manage your restaurant’s orders, menu and deliveries." if admin else "Follow your order from kitchen to doorstep." }}</p>
+          </div>
+          <svg class="route-art" viewBox="0 0 430 174" aria-hidden="true">
+            <circle class="origin" cx="9" cy="115" r="5"/>
+            <path class="journey" pathLength="1" d="M9 115C41 109 45 49 85 66S51 138 49 99S93 94 116 121S145 146 185 146H296C368 146 371 68 415 70"/>
+            <path class="destination" d="M415 70c-2-4-12-13-12-21a12 12 0 1 1 24 0c0 8-10 17-12 21z"/>
+            <circle cx="415" cy="49" r="4" class="origin"/>
+            <g transform="translate(156 9)"><g class="route-symbol">
+              <path class="solid" d="M44 62V40a26 26 0 0 1 52 0v22h-11V40a15 15 0 1 0-30 0v22z"/>
+<path class="cream" d="M26 46h91l14 91H14z"/>
+<path class="paint" d="M111 46h16l19 91h-25z"/>
+<path d="M28 57h82M46 46V35m49 11V35"/>
+<circle class="solid" cx="70" cy="95" r="26"/>
+<path class="light-line" d="m58 95 8 8 16-17"/>
+<path d="M11 41 2 36m18-5-6-11m107 4 9-9m-3 20 14-4"/>
+            </g></g>
+          </svg>
+        </div>
+        <div class="work-content">
+          {% if admin %}
+          <section id="busy-control" hidden aria-label="Delivery estimate">
+            <button type="button" role="switch" aria-checked="false" id="busy-toggle" aria-label="Busy mode">
+              <span></span>Busy mode
+            </button>
+            <label>Extra time <input id="busy-minutes" type="number" value="15" min="1" max="120" step="1" required> min</label>
+            <button type="button" id="busy-apply" hidden>Apply</button>
+            <p id="busy-summary" role="status"></p>
+          </section>
+          <nav class="management-tabs" aria-label="Admin sections">
+            <button data-desk="orders" aria-pressed="true">Orders</button>
+            <button data-desk="dashboard" aria-pressed="false">Dashboard</button>
+            <button data-desk="products" aria-pressed="false">Menu &amp; stock</button>
+          </nav>
+          <section id="dashboard" hidden aria-label="Sales dashboard"></section>
+          <section id="products" hidden aria-label="Menu management"></section>
+          {% endif %}
+          <div class="tracking-layout">
+            <aside class="panel order-list-panel">
+              <h2>Order history</h2>
+              <p class="muted small">{{ "Your restaurant" if admin else "Your recent orders" }}</p>
+              <input id="order-search" type="search" placeholder="Dish, name or order ID" aria-label="Search order history">
+              <div class="order-filters" role="group" aria-label="Order status">
+                <button aria-pressed="true" data-history="all">All</button>
+                <button aria-pressed="false" data-history="active">Active</button>
+                <button aria-pressed="false" data-history="delivered">Delivered</button>
+                <button aria-pressed="false" data-history="cancelled">Cancelled</button>
+              </div>
+              <div id="order-list"></div>
+            </aside>
+            <div id="tracking-detail" tabindex="-1" aria-live="polite"><p class="loading-panel">Finding your orders…</p></div>
+          </div>
+        </div>
+      </section>
+      {% if admin %}
+      <section id="view-kitchen" class="view" hidden>
+        <div class="page-heading">
+          <div><h1>Kitchen tickets</h1>
+            <p>Start preparing an order, then mark it ready for pickup.</p>
+          </div>
+          <svg class="route-art" viewBox="0 0 430 174" aria-hidden="true">
+            <circle class="origin" cx="9" cy="115" r="5"/>
+            <path class="journey" pathLength="1" d="M9 115C41 109 45 49 85 66S51 138 49 99S93 94 116 121S145 146 185 146H296C368 146 371 68 415 70"/>
+            <path class="destination" d="M415 70c-2-4-12-13-12-21a12 12 0 1 1 24 0c0 8-10 17-12 21z"/>
+            <circle cx="415" cy="49" r="4" class="origin"/>
+            <g transform="translate(156 9)"><g class="route-symbol">
+              <path class="paint" d="M68 54V40a9 9 0 0 1 18 0v14"/>
+<path class="cream" d="M13 110a64 64 0 0 1 128 0z"/>
+<path d="M28 93q6-22 30-31M69 60l3-1"/>
+<path class="solid" d="M1 110h152a18 18 0 0 1-18 17H19A18 18 0 0 1 1 110z"/>
+<path class="paint" d="M37 127h80l9 10H28z"/>
+<g class="steam"><path d="M36 40C18 26 48 21 32 8M113 40c-14-12 13-21 1-32M77 19c-9-6 3-10-2-17"/></g>
+            </g></g>
+          </svg>
+        </div>
+        <div class="work-content">
+          <div class="workspace-toolbar">
+            <strong id="restaurant-label">Your restaurant</strong>
+            <button class="button secondary refresh" id="refresh-kitchen">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10a8 8 0 1 0-1 7M20 4v6h-6"/></svg>
+              Refresh tickets
+            </button>
+          </div>
+          <div id="kitchen-board" class="kanban-board" aria-live="polite"><p class="loading-panel">Loading kitchen tickets…</p></div>
+        </div>
+      </section>
+      <section id="view-delivery" class="view" hidden>
+        <div class="page-heading">
+          <div><h1>Deliveries</h1>
+            <p>Assign a courier and collect the order once your kitchen is ready.</p>
+          </div>
+          <svg class="route-art" viewBox="0 0 430 174" aria-hidden="true">
+            <circle class="origin" cx="9" cy="115" r="5"/>
+            <path class="journey" pathLength="1" d="M9 115C41 109 45 49 85 66S51 138 49 99S93 94 116 121S145 146 185 146H296C368 146 371 68 415 70"/>
+            <path class="destination" d="M415 70c-2-4-12-13-12-21a12 12 0 1 1 24 0c0 8-10 17-12 21z"/>
+            <circle cx="415" cy="49" r="4" class="origin"/>
+            <g transform="translate(156 9)"><g class="route-symbol">
+              <g><circle class="solid" cx="32" cy="118" r="19"/><circle class="cream" cx="32" cy="118" r="8"/><circle class="solid" cx="129" cy="118" r="19"/><circle class="cream" cx="129" cy="118" r="8"/></g>
+<path class="cream" d="M12 75V38h45v37zM12 48h45"/>
+<path class="solid" d="M48 73h35q4 10-6 13H48z"/>
+<path class="paint" d="M4 113q6-37 42-37h15q16 2 17 19v9h16q16-13 11-31l-9-24 18-2 13 40q-20 3-23 26z"/>
+<path class="cream" d="M103 48h18v15h-14zM108 107q7-25 30-14 12 5 14 14z"/>
+<path d="m129 118-6-11M98 48l-12-8H73m28 8-5-21M52 93H32m3 6h12"/>
+<circle class="solid" cx="93" cy="23" r="7"/>
+<path d="M-11 56h-19m15 13h-34m22 13h-10"/>
+            </g></g>
+          </svg>
+        </div>
+        <div class="work-content">
+          <div class="workspace-toolbar">
+            <div class="filters" id="delivery-filters" role="group" aria-label="Filter deliveries">
+              <button data-filter="all" aria-pressed="true">All</button>
+              <button data-filter="active" aria-pressed="false">Active</button>
+              <button data-filter="done" aria-pressed="false">Delivered</button>
+            </div>
+            <button class="button secondary refresh" id="refresh-delivery">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10a8 8 0 1 0-1 7M20 4v6h-6"/></svg>
+              Refresh deliveries
+            </button>
+          </div>
+          <div id="delivery-board" class="delivery-grid" aria-live="polite"><p class="loading-panel">Loading deliveries…</p></div>
+        </div>
+      </section>
+      <section id="view-system" class="view" hidden>
+        <div class="page-heading">
+          <div><h1>System health</h1>
+            <p>Service availability and requests from this browser.</p>
+          </div>
+          <svg class="route-art" viewBox="0 0 430 174" aria-hidden="true">
+            <circle class="origin" cx="9" cy="115" r="5"/>
+            <path class="journey" pathLength="1" d="M9 115C41 109 45 49 85 66S51 138 49 99S93 94 116 121S145 146 185 146H296C368 146 371 68 415 70"/>
+            <path class="destination" d="M415 70c-2-4-12-13-12-21a12 12 0 1 1 24 0c0 8-10 17-12 21z"/>
+            <circle cx="415" cy="49" r="4" class="origin"/>
+            <g transform="translate(156 9)"><g class="route-symbol">
+              <path class="branch" d="M78 38v75m-60 0V78h120v35"/>
+<rect class="cream" x="23" y="12" width="110" height="45" rx="12"/>
+<circle class="paint" cx="42" cy="34" r="7"/>
+<path d="M65 34h46M98 26v16m9-16v16"/>
+<g class="servers"><rect class="paint" x="-5" y="100" width="46" height="37" rx="9"/><rect class="paint" x="55" y="100" width="46" height="37" rx="9"/><rect class="paint" x="115" y="100" width="46" height="37" rx="9"/><path d="M11 119h14m46 0h14m46 0h14"/></g>
+            </g></g>
+          </svg>
+        </div>
+        <div class="work-content">
+          <div class="workspace-toolbar">
+            <p id="service-count" role="status">Checking services…</p>
+            <button class="button secondary refresh" id="refresh-system">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10a8 8 0 1 0-1 7M20 4v6h-6"/></svg>
+              Check services
+            </button>
+          </div>
+          <div id="health-cards" class="health-grid"><p class="loading-panel">Checking services…</p></div>
+          <div class="system-layout">
+            <section class="panel architecture-panel">
+              <h2>Service connections</h2>
+              <div class="architecture">
+                <div class="architecture-browser">
+                  Browser <span>Customer · Kitchen · Courier</span>
+                </div>
+                <div class="connector"><span>HTTP / JSON</span></div>
+                <div class="architecture-gateway">
+                  API gateway <span>Same-origin UI & routing · no database</span>
+                </div>
+                <div class="connector">
+                  <span>Authenticated service requests</span>
+                </div>
+                <div class="architecture-services">
+                  <div>
+                    Restaurant<small>Menus & kitchen</small
+                    ><span>Own SQLite DB</span>
+                  </div>
+                  <div>
+                    Order<small>Checkout & workflow</small
+                    ><span>Own SQLite DB</span>
+                  </div>
+                  <div>
+                    Delivery<small>Couriers & tracking</small
+                    ><span>Own SQLite DB</span>
+                  </div>
+                </div>
+              </div>
+              <div class="architecture-flows">
+                <p>
+                  <strong>Order → Restaurant</strong> Price quote, kitchen tickets,
+                  kitchen status.
+                </p>
+                <p>
+                  <strong>Order → Delivery</strong> Create delivery, read delivery
+                  status.
+                </p>
+                <p>
+                  <strong>Delivery → Restaurant</strong> Check the kitchen is
+                  ready before pickup.
+                </p>
+              </div>
+              <p class="muted small">
+                Three independent service processes and private databases.
+                Synchronous HTTP; no shared domain database or message broker.
+              </p>
+            </section>
+            <section class="panel activity-panel">
+              <h2>Request activity</h2>
+              <p class="muted small">The latest 12 requests, with their service log IDs.</p>
+              <div id="activity-list" tabindex="0" role="region" aria-label="Recent requests"></div>
+            </section>
+          </div>
+        </div>
+      </section>
+      {% endif %}
+    </main>
+    <dialog id="store-dialog" aria-labelledby="store-title">
+      <button type="button" data-close class="close-dialog" aria-label="Close">×</button>
+      <div id="store-content"></div>
+      <p class="field-error" role="alert" id="store-error" hidden></p>
+    </dialog>
+    <dialog id="account-dialog" aria-labelledby="account-title">
+      <div class="account-cover">
+        <div class="brand" translate="no">{% include "brand.html" %}</div>
+        <button class="close-dialog" type="button" aria-label="Close" data-close>×</button>
+      </div>
+      <div class="account-body">
+        <h2 id="account-title">Welcome back</h2>
+        <p id="account-copy" class="muted"></p>
+        <form id="auth-form">
+          {% if not user %}
+          <label for="username">Username</label>
+          <input id="username" name="username" autocomplete="username" autocapitalize="none"
+            spellcheck="false" required minlength="3" maxlength="32" placeholder="Your username">
+          {% else %}
+          <label for="current-password">Current password</label>
+          <input id="current-password" type="password" autocomplete="current-password" required maxlength="128">
+          {% endif %}
+          <label id="password-label" for="password">Password</label>
+          <div class="password-field">
+            <input id="password" name="password" type="password" required minlength="3" maxlength="128" autocomplete="current-password">
+            <button id="show-password" type="button" aria-pressed="false">Show</button>
+          </div>
+          <p id="password-hint" class="small muted" hidden>Use at least 3 characters.</p>
+          <p class="field-error" id="auth-error" role="alert" hidden></p>
+          <button type="submit" class="button primary checkout" id="submit-auth">Sign in</button>
+        </form>
+        {% if not user %}
+        <p class="switch-account"><span>New here?</span> <button id="switch-auth" type="button">Create account</button></p>
+        {% endif %}
+      </div>
+    </dialog>
+    {% if user %}
+    <dialog id="cancel-dialog" aria-labelledby="cancel-title">
+      <div class="account-body">
+        <h2 id="cancel-title">Cancel order?</h2>
+        <p class="muted" id="cancel-copy"></p>
+        <div class="cancel-actions">
+          <button class="button secondary" type="button" data-close autofocus>Keep order</button>
+          <button class="button danger" type="button" id="confirm-cancel">Cancel order</button>
+        </div>
+      </div>
+    </dialog>
+    {% endif %}
+    <button id="mobile-basket" class="mobile-basket" type="button" hidden aria-controls="basket"><span>View basket <span id="mobile-basket-count">0</span></span><strong id="mobile-basket-total"></strong></button>
+    <div id="basket-announcement" class="sr-only" role="status" aria-live="polite"></div>
+    <footer>
+      <a class="brand footer-brand" href="#discover" translate="no">{% include "brand.html" %}</a>
+      <span>{{ 'Restaurant workspace' if admin else 'Local restaurants. Delivered to your door.' }}</span>
+      <a class="footer-meta" href="#main">Back to top ↑</a>
+    </footer>
+    <div id="toast" role="alert" hidden>
+      <span id="toast-text"></span
+      ><button id="toast-close" aria-label="Dismiss notification"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </div>
+  </body>
+</html>

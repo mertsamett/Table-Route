@@ -1,0 +1,60 @@
+# Photography credits
+
+The catalogue and featured restaurants use illustrative photographs from Unsplash. The links below identify the source of each local WebP in `services/gateway/web/images`.
+
+| Local file | Source |
+| --- | --- |
+| acai.webp | [photo-1684403731883-67a71a793d2d](https://images.unsplash.com/photo-1684403731883-67a71a793d2d?w=840&h=700&fit=crop&q=82&fm=webp) |
+| adana.webp | [photo-1603360946369-dc9bb6258143](https://images.unsplash.com/photo-1603360946369-dc9bb6258143?auto=format&fit=crop&w=800&q=82&fm=webp) |
+| avocado.webp | [photo-1603046891743-0f28d1192132](https://images.unsplash.com/photo-1603046891743-0f28d1192132?w=840&h=700&fit=crop&q=82&fm=webp) |
+| berry.webp | [photo-1551024709-8f23befc6f87](https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=340&h=340&fit=crop&crop=right&q=76&fm=webp) |
+| bolognese.webp | [photo-1622973536968-3ead9e780960](https://images.unsplash.com/photo-1622973536968-3ead9e780960?w=840&h=700&fit=crop&q=82&fm=webp) |
+| bowl.webp | [photo-1512621776951-a57141f2eefd](https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=600&q=82&fm=webp) |
+| brownie.webp | [photo-1762922425478-7049c54bfbec](https://images.unsplash.com/photo-1762922425478-7049c54bfbec?w=840&h=700&fit=crop&q=82&fm=webp) |
+| buffalo.webp | [photo-1608039755401-742074f0548d](https://images.unsplash.com/photo-1608039755401-742074f0548d?auto=format&fit=crop&w=800&q=82&fm=webp) |
+| burger.webp | [photo-1568901346375-23c9450c58cd](https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=82&fm=webp) |
+| cake.webp | [photo-1565958011703-44f9829ba187](https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=800&q=82&fm=webp) |
+| cappuccino.webp | [photo-1515823662972-da6a2e4d3002](https://images.unsplash.com/photo-1515823662972-da6a2e4d3002?auto=format&fit=crop&w=800&q=82&fm=webp) |
+| caramel.webp | [photo-1551024506-0bccd828d307](https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=800&q=82&fm=webp) |
+| chicken.webp | [photo-1671106571674-a89083d27e60](https://images.unsplash.com/photo-1671106571674-a89083d27e60?w=840&h=700&fit=crop&q=82&fm=webp) |
+| coldbrew.webp | [photo-1461023058943-07fcbe16d735](https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=82&fm=webp) |
+| crispy.webp | [photo-1626645738196-c2a7c87a8f58](https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?auto=format&fit=crop&w=800&q=82&fm=webp) |
+| croissant.webp | [photo-1555507036-ab1f4038808a](https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=82&fm=webp) |
+| doner.webp | [photo-1633321702518-7feccafb94d5](https://images.unsplash.com/photo-1633321702518-7feccafb94d5?auto=format&fit=crop&w=800&q=82&fm=webp) |
+| double.webp | [photo-1639020715359-f03b05835829](https://images.unsplash.com/photo-1639020715359-f03b05835829?w=840&h=700&fit=crop&q=82&fm=webp) |
+| durum.webp | [photo-1626700051175-6818013e1d4f](https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=800&q=82&fm=webp) |
+| espresso.webp | [photo-1510591509098-f4fdc6d0ff04](https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=800&q=82&fm=webp) |
+| fries.webp | [photo-1573080496219-bb080dd4f877](https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=600&q=82&fm=webp) |
+| fruittea.webp | [photo-1551024709-8f23befc6f87](https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=800&q=82&fm=webp) |
+| garden.webp | [photo-1511690743698-d9d85f2fbf38](https://images.unsplash.com/photo-1511690743698-d9d85f2fbf38?w=420&fit=crop&q=82&fm=webp) |
+| greens.webp | [photo-1546069901-ba9599a7e63c](https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=1440&h=760&fit=crop&q=69&fm=webp) |
+| greens-small.webp | [photo-1546069901-ba9599a7e63c](https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=760&h=780&fit=crop&q=69&fm=webp) |
+| grill.webp | [photo-1550547660-d9450f859349](https://images.unsplash.com/photo-1550547660-d9450f859349?w=1440&h=760&fit=crop&q=69&fm=webp) |
+| grill-small.webp | [photo-1550547660-d9450f859349](https://images.unsplash.com/photo-1550547660-d9450f859349?w=760&h=780&fit=crop&q=69&fm=webp) |
+| kofte.webp | [photo-1529042410759-befb1204b468](https://images.unsplash.com/photo-1529042410759-befb1204b468?auto=format&fit=crop&w=800&q=82&fm=webp) |
+| latte.webp | [photo-1584286595398-a59f21d313f5](https://images.unsplash.com/photo-1584286595398-a59f21d313f5?w=840&h=700&fit=crop&q=82&fm=webp) |
+| lemon.webp | [photo-1523677011781-c91d1bbe2f9e](https://images.unsplash.com/photo-1523677011781-c91d1bbe2f9e?w=420&fit=crop&q=82&fm=webp) |
+| limonata.webp | [photo-1621263764928-df1444c5e859](https://images.unsplash.com/photo-1621263764928-df1444c5e859?auto=format&fit=crop&w=800&q=82&fm=webp) |
+| maki.webp | [photo-1553621042-f6e147245754](https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=800&q=82&fm=webp) |
+| mango.webp | [photo-1546173159-315724a31696](https://images.unsplash.com/photo-1546173159-315724a31696?auto=format&fit=crop&w=800&q=82&fm=webp) |
+| margherita.webp | [photo-1574071318508-1cdbab80d002](https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=800&fit=crop&q=82&fm=webp) |
+| miso.webp | [photo-1617093727343-374698b1b08d](https://images.unsplash.com/photo-1617093727343-374698b1b08d?auto=format&fit=crop&w=800&q=82&fm=webp) |
+| mushroom.webp | [photo-1555072956-7758afb20e8f](https://images.unsplash.com/photo-1555072956-7758afb20e8f?w=420&fit=crop&q=82&fm=webp) |
+| nigiri.webp | [photo-1617196034796-73dfa7b1fd56](https://images.unsplash.com/photo-1617196034796-73dfa7b1fd56?auto=format&fit=crop&w=800&q=82&fm=webp) |
+| orange.webp | [photo-1600271886742-f049cd451bba](https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=800&q=82&fm=webp) |
+| oven.webp | [photo-1513104890138-7c749659a591](https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1860&h=890&fit=crop&q=74&fm=webp) |
+| oven-small.webp | [photo-1513104890138-7c749659a591](https://images.unsplash.com/photo-1513104890138-7c749659a591?w=760&h=780&fit=crop&q=71&fm=webp) |
+| pepperoni.webp | [photo-1607929298871-fbdcf7e84852](https://images.unsplash.com/photo-1607929298871-fbdcf7e84852?w=840&h=700&fit=crop&q=82&fm=webp) |
+| pesto.webp | [photo-1707448460889-e268eb742820](https://images.unsplash.com/photo-1707448460889-e268eb742820?w=840&h=700&fit=crop&q=82&fm=webp) |
+| pita.webp | [photo-1561651823-34feb02250e4](https://images.unsplash.com/photo-1561651823-34feb02250e4?auto=format&fit=crop&w=800&q=82&fm=webp) |
+| poke.webp | [photo-1604259596863-57153177d40b](https://images.unsplash.com/photo-1604259596863-57153177d40b?w=840&h=700&fit=crop&q=82&fm=webp) |
+| ramen.webp | [photo-1569718212165-3a8278d5f624](https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=800&q=82&fm=webp) |
+| ribs.webp | [photo-1544025162-d76694265947](https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=82&fm=webp) |
+| rings.webp | [photo-1630825533949-74f62f54553a](https://images.unsplash.com/photo-1630825533949-74f62f54553a?w=840&h=700&fit=crop&q=82&fm=webp) |
+| salmon.webp | [photo-1579871494447-9811cf80d66c](https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=800&q=82&fm=webp) |
+| shake.webp | [photo-1550583724-b2692b85b150](https://images.unsplash.com/photo-1550583724-b2692b85b150?w=340&h=340&fit=crop&q=76&fm=webp) |
+| shish.webp | [photo-1599487488170-d11ec9c172f0](https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=800&q=82&fm=webp) |
+| steak.webp | [photo-1529692236671-f1f6cf9683ba](https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=800&q=82&fm=webp) |
+| tenders.webp | [photo-1562967914-608f82629710](https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=800&q=82&fm=webp) |
+| tiramisu.webp | [photo-1605621234603-421e591840cd](https://images.unsplash.com/photo-1605621234603-421e591840cd?w=840&h=700&fit=crop&q=82&fm=webp) |
+| wings.webp | [photo-1527477396000-e27163b481c2](https://images.unsplash.com/photo-1527477396000-e27163b481c2?auto=format&fit=crop&w=800&q=82&fm=webp) |
