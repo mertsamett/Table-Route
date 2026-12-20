@@ -1,0 +1,52 @@
+/* Restaurant capacity and the estimate shown at checkout */
+#busy-control {
+  display:flex; flex-wrap:wrap; align-items:center; gap:12px 24px;
+  background:var(--soft); color:var(--green); padding:14px 20px;
+  margin-bottom:16px; border-radius:16px; transition:background .24s;
+}
+#busy-control:has([aria-checked=true]),.duration.busy-duration { background:#ffe6ae; color:#563709 }
+#busy-control label,#busy-toggle { display:flex; align-items:center; gap:9px; font-weight:700 }
+#busy-toggle { min-height:44px; color:inherit }
+#busy-toggle span { width:44px; height:26px; border-radius:16px; background:#74867a; padding:4px }
+#busy-toggle span:after { content:""; display:block; width:18px; height:18px; background:white; border-radius:50%; transition:transform .24s }
+#busy-toggle[aria-checked=true] span { background:var(--green) }
+#busy-toggle[aria-checked=true] span:after { transform:translateX(18px) }
+#busy-control label,#busy-summary { font-size:14px }
+#busy-summary { margin-left:auto; font-weight:600 }
+#busy-minutes { width:80px; min-height:42px; padding:6px 10px; border-radius:10px; font-size:16px }
+#busy-apply { background:var(--green); color:white; border-radius:22px; padding:10px 18px; font-weight:700 }
+.basket-estimate { font-size:13px; color:var(--green); font-weight:600; margin:4px 0 10px }
+#restaurant-cover b { font-weight:600 }
+.order-filters { display:flex; gap:4px; flex-wrap:wrap; margin:12px 0 }
+.order-filters button { min-height:36px; font-size:12px; font-weight:700; padding:6px; border-radius:9px; flex:auto; color:var(--muted) }
+.order-filters button:hover { background:var(--soft) }
+.order-filters [aria-pressed=true] { background:var(--green); color:white }
+.history-status { display:block; font-size:12px; color:var(--green); font-weight:700 }
+.history-status.active { color:#805000 }
+.history-status.cancelled { color:#9e361b }
+#tracking-detail { scroll-margin-top:20px }
+#tracking-detail:focus { outline:none }
+.order-journey {
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding:12px clamp(14px,2vw,30px); background:#edf4e9; border-radius:16px;
+  margin:22px 0; color:var(--green)
+}
+.order-journey small { display:block; font-size:13px; font-weight:600 }
+.order-journey strong { display:block; white-space:nowrap; font:600 clamp(24px,2.2vw,34px)/1.3 var(--display); font-variant-numeric:tabular-nums }
+.order-journey svg { width:min(58%,390px); min-width:0; height:auto }
+.reorder-button { margin:22px 0 8px }
+.reorder-button svg { width:20px; height:20px }
+@media(max-width:720px) {
+  #busy-control { padding:12px 14px; gap:8px 14px; justify-content:space-between }
+  #busy-summary { margin:0; width:100%; font-size:13px }
+  #busy-control label { gap:6px; font-size:13px }
+  #busy-minutes { width:60px; padding:6px }
+  #busy-toggle { font-size:14px }
+  .order-journey { display:block; margin:16px 0; text-align:center; padding:14px 12px 4px }
+  .order-journey svg { margin:auto; width:min(100%,320px) }
+  .reorder-button { width:100% }
+  .order-filters button { min-height:40px; font-size:13px }
+}
+@media(prefers-reduced-motion:reduce) {
+  #busy-toggle span:after,#busy-control { transition:none }
+}
