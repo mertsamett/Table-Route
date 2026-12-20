@@ -1,0 +1,31 @@
+name: Verify services and browser
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - run: python -m playwright install --with-deps chromium
+      - run: python tools/run_tests.py
+      - run: python tools/browser_check.py
+      - run: python tools/configure.py
+      - run: docker compose config -q
+      - run: docker compose up -d --build --wait
+      - run: python tools/smoke_live.py http://127.0.0.1:8080
+      - if: always()
+        run: docker compose down
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-evidence
+          path: artifacts/

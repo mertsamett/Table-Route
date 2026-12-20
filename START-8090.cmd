@@ -1,0 +1,12 @@
+@echo off
+cd /d "%~dp0"
+if not exist ".venv\Scripts\python.exe" python -m venv .venv
+.venv\Scripts\python.exe -c "import flask, waitress" >nul 2>&1
+if errorlevel 1 .venv\Scripts\python.exe -m pip install -r requirements.txt
+if errorlevel 1 goto failed
+.venv\Scripts\python.exe -B run_local.py --port 8090 --base-port 5201 --data-dir artifacts/preview-data
+pause
+exit /b
+:failed
+echo Setup failed. Check Python 3.11+ and your internet connection.
+pause
